@@ -4,6 +4,10 @@ const fs = require('node:fs');
 // 1. Lê os arquivos do disco na inicialização
 const html = fs.readFileSync('./src/index.html');
 const css = fs.readFileSync('./src/index.css');
+const globalCss = fs.readFileSync('./style/global.css')
+const headerCss = fs.readFileSync('./style/header.css')
+const calendarCss = fs.readFileSync('./style/calendar.css')
+const metasCss = fs.readFileSync('./style/metas.css')
 
 const server = http.createServer((req, res) => {
   console.log('URL solicitada:', req.url);
@@ -15,6 +19,18 @@ const server = http.createServer((req, res) => {
   } else if (req.url === '/index.css') {
     res.setHeader('Content-Type', 'text/css; charset=utf-8');
     res.end(css);
+  } else if (req.url === '/style/global.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(globalCss);
+  } else if (req.url === '/style/header.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(headerCss);
+  } else if (req.url === '/style/calendar.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(calendarCss);
+  } else if (req.url === '/style/metas.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(metasCss);
   } else {
     res.statusCode = 404;
     res.end('Página não encontrada');
