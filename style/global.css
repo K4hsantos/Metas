@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: inter, sans-serif;
+}
+
+.container {
+  width: 100%;
+  padding-inline: 2rem;
+  margin: 0 auto;
+}
+
+.flex {
+  display: flex;
+}
+
+@media (width >= 80em) {
+  .container {
+  width: 100%;
+  padding-inline: 45%;
+  margin: 0 auto;
+}
+}
