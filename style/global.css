@@ -5,6 +5,7 @@
 }
 
 body {
+  background-color: rgba(255, 183, 0, 0.176);
   font-family: inter, sans-serif;
 }
 
@@ -21,7 +22,7 @@ body {
 @media (width >= 80em) {
   .container {
   width: 100%;
-  padding-inline: 45%;
+  max-width: 80%;
   margin: 0 auto;
 }
 }
