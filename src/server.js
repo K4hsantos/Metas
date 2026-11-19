@@ -8,7 +8,10 @@ const globalCss = fs.readFileSync('./style/global.css')
 const headerCss = fs.readFileSync('./style/header.css')
 const calendarCss = fs.readFileSync('./style/calendar.css')
 const metasCss = fs.readFileSync('./style/metas.css')
+
+// arquivos js
 const indexJs = fs.readFileSync('./src/index.js')
+const calendarJs = fs.readFileSync('./src/modules/calendar.js')
 
 const server = http.createServer((req, res) => {
   console.log('URL solicitada:', req.url);
@@ -35,6 +38,9 @@ const server = http.createServer((req, res) => {
   } else if (req.url === '/index.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript' });
     res.end(indexJs);
+  } else if (req.url === '/modules/calendar.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript' });
+    res.end(calendarJs);
   } else {
     res.statusCode = 404;
     res.end('Página não encontrada');
