@@ -1,0 +1,46 @@
+const http = require('node:http');
+const fs = require('node:fs');
+
+// 1. Lê os arquivos do disco na inicialização
+const html = fs.readFileSync('./src/index.html');
+const css = fs.readFileSync('./src/index.css');
+const globalCss = fs.readFileSync('./style/global.css')
+const headerCss = fs.readFileSync('./style/header.css')
+const calendarCss = fs.readFileSync('./style/calendar.css')
+const metasCss = fs.readFileSync('./style/metas.css')
+const indexJs = fs.readFileSync('./src/index.js')
+
+const server = http.createServer((req, res) => {
+  console.log('URL solicitada:', req.url);
+
+  // 2. Roteamento: decide qual arquivo e cabeçalho entregar para cada URL
+  if (req.url === '/') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end(html);
+  } else if (req.url === '/index.css') {
+    res.setHeader('Content-Type', 'text/css; charset=utf-8');
+    res.end(css);
+  } else if (req.url === '/style/global.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(globalCss);
+  } else if (req.url === '/style/header.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(headerCss);
+  } else if (req.url === '/style/calendar.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(calendarCss);
+  } else if (req.url === '/style/metas.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(metasCss);
+  } else if (req.url === '/index.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript' });
+    res.end(indexJs);
+  } else {
+    res.statusCode = 404;
+    res.end('Página não encontrada');
+  }
+});
+
+server.listen(3333, () => {
+  console.log('Servidor rodando em http://localhost:3333');
+});

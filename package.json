@@ -2,9 +2,9 @@
   "name": "metas",
   "version": "1.0.0",
   "description": "",
-  "main": "src/index.js",
+  "main": "src/server.js",
   "scripts": {
-    "dev": "node --watch-path=. src/index.js"
+    "dev": "node --watch-path=. src/server.js"
   },
   "keywords": [],
   "author": "",
