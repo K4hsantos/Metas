@@ -2,33 +2,42 @@
   margin-top: 2rem;
 
   & .days {
-    background-color: rgba(238, 199, 3, 0.339);
+    background-color: rgba(221, 221, 221, 0.315);
     border-radius: 10px;
     overflow: hidden;
 
     & ul {
       padding: .2rem;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      display: flex;
+      /* flex-direction: column; */
 
       & li {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
         font-weight: 700;
         padding: 0.2rem;
         text-align: center;
         list-style: none;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+        /* border-bottom: 1px solid rgba(0, 0, 0, 0.15); */
         border-right: 1px solid rgba(0, 0, 0, 0.15);
         
         &:nth-child(7n) {
           border-right: none;
         }
 
+        &.active {
+          background-color: rgba(255, 255, 255, 0.792);
+          border-radius: 30px;
+        }
       }
+      
     }
       & #calendar-days li {
         &:hover {
           cursor: pointer;
           background-color: rgba(0, 0, 0, 0.08);
+          border-radius: 30px;
         }
     }
   }
