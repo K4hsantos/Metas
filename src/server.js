@@ -8,6 +8,8 @@ const globalCss = fs.readFileSync('./style/global.css')
 const headerCss = fs.readFileSync('./style/header.css')
 const calendarCss = fs.readFileSync('./style/calendar.css')
 const metasCss = fs.readFileSync('./style/metas.css')
+const footerCss = fs.readFileSync('./style/footer.css')
+const checkinSvg = fs.readFileSync('./assets/img/checkin.svg')
 
 // arquivos js
 const indexJs = fs.readFileSync('./src/index.js')
@@ -35,6 +37,12 @@ const server = http.createServer((req, res) => {
   } else if (req.url === '/style/metas.css') {
     res.writeHead(200, { 'Content-Type': 'text/css' });
     res.end(metasCss);
+  } else if (req.url === '/style/footer.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(footerCss);
+  } else if (req.url === '/assets/img/checkin.svg') {
+    res.writeHead(200, { 'Content-Type': 'image/svg+xml' });
+    res.end(checkinSvg);
   } else if (req.url === '/index.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript' });
     res.end(indexJs);

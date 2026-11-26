@@ -1,0 +1,29 @@
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1rem;
+  width: min(100%, 300px);
+  margin-inline: auto;
+}
+
+progress {
+  flex: 1;
+  height: 12px;
+  accent-color: #7c5cff;
+}
+
+button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #7c5cff;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6548d9;
+}
