@@ -1,4 +1,3 @@
-// Exporta a função para ela poder ser chamada lá no seu arquivo principal (index.js).
 export function calendar() {
   const calendarDay = document.getElementById("calendar-days")
 

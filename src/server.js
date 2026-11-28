@@ -14,6 +14,7 @@ const checkinSvg = fs.readFileSync('./assets/img/checkin.svg')
 // arquivos js
 const indexJs = fs.readFileSync('./src/index.js')
 const calendarJs = fs.readFileSync('./src/modules/calendar.js')
+const metasJs = fs.readFileSync('./src/modules/metas.js')
 
 const server = http.createServer((req, res) => {
   console.log('URL solicitada:', req.url);
@@ -49,6 +50,9 @@ const server = http.createServer((req, res) => {
   } else if (req.url === '/modules/calendar.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript' });
     res.end(calendarJs);
+  } else if (req.url === '/modules/metas.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript' });
+    res.end(metasJs);
   } else {
     res.statusCode = 404;
     res.end('Página não encontrada');
