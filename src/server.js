@@ -9,6 +9,7 @@ const headerCss = fs.readFileSync('./style/header.css')
 const calendarCss = fs.readFileSync('./style/calendar.css')
 const metasCss = fs.readFileSync('./style/metas.css')
 const footerCss = fs.readFileSync('./style/footer.css')
+const dialogCss = fs.readFileSync('./style/dialog.css')
 const checkinSvg = fs.readFileSync('./assets/img/checkin.svg')
 
 // arquivos js
@@ -41,6 +42,9 @@ const server = http.createServer((req, res) => {
   } else if (req.url === '/style/footer.css') {
     res.writeHead(200, { 'Content-Type': 'text/css' });
     res.end(footerCss);
+  } else if (req.url === '/style/dialog.css') {
+    res.writeHead(200, { 'Content-Type': 'text/css' });
+    res.end(dialogCss);
   } else if (req.url === '/assets/img/checkin.svg') {
     res.writeHead(200, { 'Content-Type': 'image/svg+xml' });
     res.end(checkinSvg);
