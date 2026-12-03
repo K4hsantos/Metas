@@ -41,15 +41,23 @@ export function metas() {
     const li = document.createElement("li")
     const label = document.createElement("label")
     const input = document.createElement("input")
+    const button = document.createElement("button")
 
     input.type = "checkbox"
-    
+
+    // Criando butto para usar no remove.
+    button.type = "button"
+    button.textContent = "X"
+    button.classList.add("remove-meta")
+
     label.append(input, novaMeta)
-    li.append(label)
+    li.append(label, button)
     ulMetas.append(li)
 
     updatesProgress()
     modal.close()
+
+    text.value = ""
   }
 
   formMeta.addEventListener("submit", form)
@@ -58,6 +66,14 @@ export function metas() {
 
   updatesProgress()
   ulMetas.addEventListener("change", updatesProgress)
-
   
+  // Função para remover a lista
+  function removelist(event) {
+    if (event.target.classList.contains("remove-meta")) {
+      event.target.closest("li").remove()
+
+      updatesProgress()
+    }
+  }
+  ulMetas.addEventListener("click", removelist)
 }

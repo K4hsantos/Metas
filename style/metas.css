@@ -8,6 +8,8 @@
     list-style: none;
 
     & li {
+      display: flex;
+      gap: 1rem;
       margin-top: 0.5rem;
 
       
@@ -38,5 +40,14 @@
         }
       }
     }
+  }
+
+  .remove-meta {
+    border: none;
+    font-size: 1.2rem;
+    color: #6548d9;
+
+    background-color: transparent;
+    cursor: pointer;
   }
 }

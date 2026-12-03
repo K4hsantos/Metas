@@ -28,7 +28,7 @@
 
         &.active {
           background-color: #8668ff6b;
-          border-radius: 30px;
+          border-radius: 10px;
         }
       }
       
@@ -37,7 +37,7 @@
         &:hover {
           cursor: pointer;
           background-color: #6551b565;
-          border-radius: 30px;
+          border-radius: 10px;
         }
     }
   }
