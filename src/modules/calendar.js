@@ -26,6 +26,7 @@ export function calendar() {
     const li = document.createElement("li")
     
     li.innerHTML = `<span>${days[dayDate.getDay()]}</span> <span>${dayDate.getDate()}</span>`
+    li.dataset.date = dayDate.toLocaleDateString("en-CA")
 
     calendarDay.appendChild(li)
 

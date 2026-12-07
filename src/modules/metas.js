@@ -15,6 +15,8 @@ export function metas() {
   // Função para abrir o form
   function openModal() {
     modal.showModal()
+
+    
   }
   buttonOpn.addEventListener("click", openModal)
 
@@ -55,9 +57,11 @@ export function metas() {
     ulMetas.append(li)
 
     updatesProgress()
+    salvarMetas()
     modal.close()
 
     text.value = ""
+
   }
 
   formMeta.addEventListener("submit", form)
@@ -65,7 +69,10 @@ export function metas() {
 
 
   updatesProgress()
-  ulMetas.addEventListener("change", updatesProgress)
+  ulMetas.addEventListener("change", () => {
+    updatesProgress()
+    salvarMetas()
+  })
   
   // Função para remover a lista
   function removelist(event) {
@@ -73,7 +80,35 @@ export function metas() {
       event.target.closest("li").remove()
 
       updatesProgress()
+      salvarMetas()
     }
   }
   ulMetas.addEventListener("click", removelist)
+  
+  
+  // Função para capturar o calendario
+  function getDataAtiva() {
+    const calendarDays = document.querySelector("#calendar-days .active")
+  
+    return calendarDays.dataset.date
+  }
+
+  // Função para salvar as metas
+  function salvarMetas() {
+      const dataAtiva = getDataAtiva()
+
+      const textoSalvo = localStorage.getItem("minhas-metas")
+      const dadosSalvos = JSON.parse(textoSalvo) || {}
+
+      const listaDoDia = []
+      const listaLi = ulMetas.querySelectorAll("li")
+
+      listaLi.forEach( (li) => {
+        listaDoDia.push({texto:li.querySelector("label").textContent, feita:li.querySelector("input").checked})
+      })
+
+      dadosSalvos[dataAtiva] = listaDoDia
+
+      localStorage.setItem("minhas-metas", JSON.stringify(dadosSalvos))
+  }
 }
