@@ -66,9 +66,6 @@ export function metas() {
 
   formMeta.addEventListener("submit", form)
 
-
-
-  updatesProgress()
   ulMetas.addEventListener("change", () => {
     updatesProgress()
     salvarMetas()
@@ -111,4 +108,39 @@ export function metas() {
 
       localStorage.setItem("minhas-metas", JSON.stringify(dadosSalvos))
   }
+
+
+  // Função para manter as metas na pagina quando recarregar
+  function carregarMetas() {
+    const dataAtiva = getDataAtiva()
+
+    const textoSalvo = localStorage.getItem("minhas-metas")
+    const dadosSalvos = JSON.parse(textoSalvo) || {}
+
+    const metasDoDia = dadosSalvos[dataAtiva] || []
+
+    ulMetas.innerHTML = ""
+
+    metasDoDia.forEach((meta) => {
+      const li = document.createElement("li")
+      const label = document.createElement("label")
+      const input = document.createElement("input")
+      const button = document.createElement("button")
+
+      button.type = "button"
+      button.textContent = "X"
+      button.classList.add("remove-meta")
+
+      input.type = "checkbox"
+
+      input.checked = meta.feita
+
+      label.append(input, meta.texto)
+      li.append(label, button)
+      ulMetas.append(li)
+    })
+  }
+
+  carregarMetas()
+  updatesProgress()
 }
