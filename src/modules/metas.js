@@ -121,26 +121,29 @@ export function metas() {
 
     ulMetas.innerHTML = ""
 
-    metasDoDia.forEach((meta) => {
-      const li = document.createElement("li")
-      const label = document.createElement("label")
-      const input = document.createElement("input")
-      const button = document.createElement("button")
+      metasDoDia.forEach((meta) => {
+        const li = document.createElement("li")
+        const label = document.createElement("label")
+        const input = document.createElement("input")
+        const button = document.createElement("button")
 
-      button.type = "button"
-      button.textContent = "X"
-      button.classList.add("remove-meta")
+        button.type = "button"
+        button.textContent = "X"
+        button.classList.add("remove-meta")
 
-      input.type = "checkbox"
+        input.type = "checkbox"
 
-      input.checked = meta.feita
+        input.checked = meta.feita
 
-      label.append(input, meta.texto)
-      li.append(label, button)
-      ulMetas.append(li)
-    })
-  }
+        label.append(input, meta.texto)
+        li.append(label, button)
+        ulMetas.append(li)
 
-  carregarMetas()
-  updatesProgress()
+      })
+      updatesProgress()
+    }
+
+    
+    return carregarMetas
+
 }

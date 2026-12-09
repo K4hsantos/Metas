@@ -1,4 +1,4 @@
-export function calendar() {
+export function calendar(carregarMetas) {
   const calendarDay = document.getElementById("calendar-days")
 
   // Lista com as siglas da semana.
@@ -39,6 +39,8 @@ export function calendar() {
       const activeDay = document.querySelector("#calendar-days .active")
       activeDay.classList.remove("active")
       li.classList.add("active")
+
+      carregarMetas()
     })
   }
 
