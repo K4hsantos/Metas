@@ -1,4 +1,4 @@
-// Função para pegar os elementos (progress e #metas > ul ) do HTML.
+// Função principal que gerencia todas as ações das metas.
 export function metas() {
   const progress = document.querySelector("progress")
   const ulMetas = document.querySelector("#metas > ul")
@@ -12,16 +12,13 @@ export function metas() {
   // Capturando o input de texto.
   const text = document.querySelector("#new-metas")
 
-  // Função para abrir o form
+  // Função para abrir o modal.
   function openModal() {
     modal.showModal()
-
-    
   }
   buttonOpn.addEventListener("click", openModal)
 
-
-  // Função para atualizar a barra de progresso com o click no checkin.
+  // Função para atualizar a barra de progresso conforme os checkboxes marcados.
   function updatesProgress() {
     const checkOut = ulMetas.querySelectorAll("input[type=checkbox]").length
     const checkIn = ulMetas.querySelectorAll("input[type=checkbox]:checked").length
@@ -31,7 +28,7 @@ export function metas() {
     progress.value = checkIn
   }
 
-  // Função para adcionar novo texto na tela.
+  // Função para criar e adicionar uma nova meta na tela ao enviar o form.
   function form(event) {
     event.preventDefault()
 
@@ -47,7 +44,7 @@ export function metas() {
 
     input.type = "checkbox"
 
-    // Criando butto para usar no remove.
+    // Criando button para usar no remove.
     button.type = "button"
     button.textContent = "X"
     button.classList.add("remove-meta")
@@ -61,17 +58,17 @@ export function metas() {
     modal.close()
 
     text.value = ""
-
   }
 
   formMeta.addEventListener("submit", form)
 
+  // Atualiza a barra e salva toda vez que marcar ou desmarcar uma meta.
   ulMetas.addEventListener("change", () => {
     updatesProgress()
     salvarMetas()
   })
-  
-  // Função para remover a lista
+
+  // Função para remover a meta da lista ao clicar no botão "X".
   function removelist(event) {
     if (event.target.classList.contains("remove-meta")) {
       event.target.closest("li").remove()
@@ -81,36 +78,37 @@ export function metas() {
     }
   }
   ulMetas.addEventListener("click", removelist)
-  
-  
-  // Função para capturar o calendario
+
+  // Função para pegar a data (data-date) do dia que está .active no calendário.
   function getDataAtiva() {
     const calendarDays = document.querySelector("#calendar-days .active")
-  
+
     return calendarDays.dataset.date
   }
 
-  // Função para salvar as metas
+  // Função para salvar as metas do dia ativo no localStorage.
   function salvarMetas() {
-      const dataAtiva = getDataAtiva()
+    const dataAtiva = getDataAtiva()
 
-      const textoSalvo = localStorage.getItem("minhas-metas")
-      const dadosSalvos = JSON.parse(textoSalvo) || {}
+    const textoSalvo = localStorage.getItem("minhas-metas")
+    const dadosSalvos = JSON.parse(textoSalvo) || {}
 
-      const listaDoDia = []
-      const listaLi = ulMetas.querySelectorAll("li")
+    const listaDoDia = []
+    const listaLi = ulMetas.querySelectorAll("li")
 
-      listaLi.forEach( (li) => {
-        listaDoDia.push({texto:li.querySelector("label").textContent, feita:li.querySelector("input").checked})
+    listaLi.forEach((li) => {
+      listaDoDia.push({
+        texto: li.querySelector("label").textContent,
+        feita: li.querySelector("input").checked,
       })
+    })
 
-      dadosSalvos[dataAtiva] = listaDoDia
+    dadosSalvos[dataAtiva] = listaDoDia
 
-      localStorage.setItem("minhas-metas", JSON.stringify(dadosSalvos))
+    localStorage.setItem("minhas-metas", JSON.stringify(dadosSalvos))
   }
 
-
-  // Função para manter as metas na pagina quando recarregar
+  // Função para buscar as metas do dia ativo no localStorage e desenhar na tela.
   function carregarMetas() {
     const dataAtiva = getDataAtiva()
 
@@ -121,29 +119,27 @@ export function metas() {
 
     ulMetas.innerHTML = ""
 
-      metasDoDia.forEach((meta) => {
-        const li = document.createElement("li")
-        const label = document.createElement("label")
-        const input = document.createElement("input")
-        const button = document.createElement("button")
+    metasDoDia.forEach((meta) => {
+      const li = document.createElement("li")
+      const label = document.createElement("label")
+      const input = document.createElement("input")
+      const button = document.createElement("button")
 
-        button.type = "button"
-        button.textContent = "X"
-        button.classList.add("remove-meta")
+      button.type = "button"
+      button.textContent = "X"
+      button.classList.add("remove-meta")
 
-        input.type = "checkbox"
+      input.type = "checkbox"
+      input.checked = meta.feita
 
-        input.checked = meta.feita
+      label.append(input, meta.texto)
+      li.append(label, button)
+      ulMetas.append(li)
+    })
 
-        label.append(input, meta.texto)
-        li.append(label, button)
-        ulMetas.append(li)
+    updatesProgress()
+  }
 
-      })
-      updatesProgress()
-    }
-
-    
-    return carregarMetas
-
+  // Entrega a função carregarMetas para o index.js repassar ao calendário.
+  return carregarMetas
 }
