@@ -2,8 +2,7 @@
 
 Aplicação web para organizar e acompanhar metas diárias ao longo da semana, com salvamento automático no navegador, saudação dinâmica por horário e barra de progresso em tempo real.
 
-
-![Preview do Metas do Dia](![alt text](image.png))
+![Preview do Metas do Dia](image.png)
 
 ## Funcionalidades
 
