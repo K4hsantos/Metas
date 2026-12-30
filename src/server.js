@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 
 // 1. Lê os arquivos do disco na inicialização
-const html = fs.readFileSync('./src/index.html');
+const html = fs.readFileSync('./index.html');
 const css = fs.readFileSync('./src/index.css');
 const globalCss = fs.readFileSync('./style/global.css')
 const headerCss = fs.readFileSync('./style/header.css')
@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
   if (req.url === '/') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.end(html);
-  } else if (req.url === '/index.css') {
+  } else if (req.url === '/src/index.css') {
     res.setHeader('Content-Type', 'text/css; charset=utf-8');
     res.end(css);
   } else if (req.url === '/style/global.css') {
@@ -49,16 +49,16 @@ const server = http.createServer((req, res) => {
   } else if (req.url === '/assets/img/checkin.svg') {
     res.writeHead(200, { 'Content-Type': 'image/svg+xml' });
     res.end(checkinSvg);
-  } else if (req.url === '/index.js') {
+  } else if (req.url === '/src/index.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript' });
     res.end(indexJs);
-  } else if (req.url === '/modules/calendar.js') {
+  } else if (req.url === '/src/modules/calendar.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript' });
     res.end(calendarJs);
-  } else if (req.url === '/modules/metas.js') {
+  } else if (req.url === '/src/modules/metas.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript' });
     res.end(metasJs);
-  } else if (req.url === '/modules/saudacao.js') {
+  } else if (req.url === '/src/modules/saudacao.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript' });
     res.end(saudacaoJs);
   } else {
